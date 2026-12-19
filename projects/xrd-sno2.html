@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystallographic and ML Analysis of Powder XRD for Rutile SnO2 | Danish Abbas Khan</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        .article-content h2 {
+            color: var(--accent-purple);
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+        .article-content h3 {
+            color: var(--accent-blue);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+        .article-content p {
+            margin-bottom: 14px;
+        }
+        .article-content ul, .article-content ol {
+            margin-left: 22px;
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+        .article-content code {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.92em;
+        }
+        body.light-mode .article-content code {
+            background: rgba(2, 132, 199, 0.1);
+            color: #0369a1;
+        }
+        .file-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .file-links .btn {
+            font-size: 0.82rem;
+            padding: 9px 18px;
+        }
+        .btn-launch {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(176, 38, 255, 0.18));
+            border-color: var(--accent-purple);
+            color: var(--text-main);
+            box-shadow: 0 0 18px rgba(176, 38, 255, 0.28);
+        }
+        .btn-launch:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: #020617;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.5);
+        }
+        body.light-mode .btn-launch {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(126, 34, 206, 0.12));
+            color: #1e293b;
+            border-color: var(--accent-purple);
+            box-shadow: 0 4px 14px rgba(126, 34, 206, 0.16);
+        }
+        body.light-mode .btn-launch:hover {
+            background: linear-gradient(135deg, #0284c7, #7e22ce);
+            color: #ffffff;
+        }
+        .split-section {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            align-items: center;
+            margin: 16px 0 24px;
+        }
+        .split-text {
+            min-width: 0;
+        }
+        .plot-figure {
+            margin: 22px auto;
+            text-align: center;
+        }
+        .plot-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+        }
+        body.light-mode .plot-img {
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .plot-caption {
+            margin-top: 8px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .data-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0 24px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .data-table th {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+        body.light-mode .data-table th {
+            background: rgba(2, 132, 199, 0.1);
+            color: #0369a1;
+        }
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        .visual-cta-box {
+            margin: 24px 0 28px;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(176, 38, 255, 0.35);
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.06), rgba(176, 38, 255, 0.08));
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        body.light-mode .visual-cta-box {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.06), rgba(126, 34, 206, 0.07));
+            border-color: rgba(126, 34, 206, 0.25);
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .tech-tags .skill-tag {
+            padding: 7px 14px;
+            font-size: 0.9rem;
+        }
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 6px 0;
+        }
+        @media (max-width: 820px) {
+            .split-section {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="sticky-banner">
+        <img src="../assets/profile.png" alt="Danish Abbas Khan" class="banner-img">
+        <div class="banner-info">
+            <span class="banner-name">Danish Abbas Khan</span>
+            <span class="banner-title">BS Physics Graduate</span>
+        </div>
+    </nav>
+    <div id="theme-switch" class="dark" title="Toggle Theme">
+        <div class="knob"></div>
+        <span class="icon-sun">&#x2600;&#xFE0F;</span><span class="icon-moon">&#x1F319;</span>
+    </div>
+    <div id="particles-js" style="opacity: 0.3;"></div>
+    <canvas id="cosmic-canvas"></canvas>
+
+    <div class="article-header" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1920&auto=format&fit=crop');">
+        <div class="article-header-overlay"></div>
+        <h1 class="article-title">Classical and ML Analysis of Powder XRD for Rutile SnO<sub>2</sub></h1>
+    </div>
+
+    <div class="container">
+        <div class="article-content">
+            <a href="../index.html" class="back-btn">&larr; Back to Portfolio</a>
+
+            <p style="color: var(--accent-blue); font-style: italic; margin-bottom: 20px;">15 Oct 2026 - 15 Dec 2026 | Materials Characterization, Machine Learning &amp; Interactive Physics Visualization (NUST)</p>
+
+            <div class="file-links">
+                <a href="../assets/xrd-sno2/xrd-lab.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-launch">Launch Interactive XRD Lab &#8599;</a>
+                <a href="../assets/xrd-sno2/XRD_SnO2_Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Report (PDF)</a>
+                <a href="../assets/xrd-sno2/CL_XRD.ipynb" download class="btn btn-primary">Classical Notebook (CL_XRD.ipynb)</a>
+                <a href="../assets/xrd-sno2/ML_XRD.ipynb" download class="btn btn-primary">ML Notebook (ML_XRD.ipynb)</a>
+            </div>
+
+            <h2>Overview</h2>
+            <p>
+                This project presents a complete characterization pipeline for two real experimental Bruker powder X-Ray Diffraction (XRD) scans (<code>1.txt</code> and <code>2 .txt</code>) of an initially unknown nanostructured oxide prepared under different calcination durations. Recorded with Cu K&alpha; radiation ($\lambda = 1.5418\text{ \AA}$, $40\text{ kV}$, $30\text{ mA}$) across $2\theta = 5^\circ\text{--}80^\circ$ (3,667 points per scan), the workflow connects <strong>classical crystallographic indexing</strong>, <strong>physics-guided machine learning</strong>, and a custom <strong>3-module interactive web simulator (XRD Lab)</strong>.
+            </p>
+
+            <h2>1. Classical XRD Analysis (<code>CL_XRD.ipynb</code>)</h2>
+            <p>
+                Starting from raw Bruker <code>;RAW4.00</code> files with zero prior assumptions about the material, the classical Python pipeline extracts structural and microstructural parameters step-by-step:
+            </p>
+            <ul>
+                <li><strong>Baseline Subtraction &amp; Peak Fitting:</strong> Steep low-angle air/holder scattering ($5^\circ\text{--}20^\circ$) was removed via Asymmetric Least Squares (ALS, $\lambda_{\text{ALS}} = 10^5$, $p = 0.01$). All <strong>11 experimental reflections</strong> ($20^\circ\text{--}80^\circ$) were fitted on unsmoothed corrected counts using zero-offset Gaussians, including a simultaneous double-Gaussian fit for the closely overlapping $64.66^\circ / 65.90^\circ$ doublet.</li>
+                <li><strong>Symmetry Elimination &amp; Phase Indexing:</strong> Evaluating experimental $\sin^2\theta_i / \sin^2\theta_1$ ratios (<code>1.00, 1.61, 2.00, 3.62, ...</code>) systematically ruled out Simple Cubic, BCC, and FCC symmetries. Reference $d$-spacing matching indexed every single reflection&mdash;<code>(110)</code>, <code>(101)</code>, <code>(200)</code>, <code>(211)</code>, <code>(220)</code>, <code>(002)</code>, <code>(310)</code>, <code>(112)</code>, <code>(301)</code>, <code>(202)</code>, and <code>(321)</code>&mdash;to <strong>100.0% single-phase Tetragonal Rutile SnO<sub>2</sub></strong> (space group $P4_2/mnm$, $0\%$ unmatched impurity).</li>
+            </ul>
+
+            <figure class="plot-figure" style="max-width: 920px;">
+                <img src="../assets/xrd-sno2/02_indexed_peaks_1_and_2.png" alt="Indexed XRD Peaks for Dataset 1 and Dataset 2" class="plot-img">
+                <figcaption class="plot-caption">All 11 experimental reflections in <code>1.txt</code> (top) and <code>2 .txt</code> (bottom) fitted with zero-offset Gaussian curves and indexed to Tetragonal Rutile SnO<sub>2</sub> ($P4_2/mnm$).</figcaption>
+            </figure>
+
+            <h3>Lattice Refinement, Crystallite Size &amp; Microstrain</h3>
+            <p>
+                Least-squares refinement of the tetragonal interplanar spacing relation $d_{hkl}^{-2} = (h^2 + k^2)/a^2 + l^2/c^2$ yielded lattice parameters $a$ and $c$, while peak broadening $\beta$ (FWHM in radians) was separated into finite crystallite size $D$ and lattice microstrain $\varepsilon$ using the Debye&ndash;Scherrer ($K = 0.9$) and Williamson&ndash;Hall relations:
+            </p>
+            $$D = \frac{K\lambda}{\beta \cos\theta}, \qquad \beta\cos\theta = \frac{K\lambda}{D_{\text{WH}}} + 4\varepsilon\sin\theta$$
+
+            <div class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Dataset 1 (<code>1.txt</code> &mdash; Longer Calcination)</th>
+                            <th>Dataset 2 (<code>2 .txt</code> &mdash; Shorter Calcination)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Identified Phase &amp; Purity</strong></td>
+                            <td>100.0% Tetragonal Rutile SnO<sub>2</sub> ($P4_2/mnm$)</td>
+                            <td>100.0% Tetragonal Rutile SnO<sub>2</sub> ($P4_2/mnm$)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lattice Constants ($a, c$)</strong></td>
+                            <td>$a = 4.7466\text{ \AA}$, $c = 3.1898\text{ \AA}$ ($V = 71.87\text{ \AA}^3$)</td>
+                            <td>$a = 4.7550\text{ \AA}$, $c = 3.1943\text{ \AA}$ ($V = 72.22\text{ \AA}^3$)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Debye&ndash;Scherrer Avg Size ($D$)</strong></td>
+                            <td><code>10.82 nm</code></td>
+                            <td><code>9.49 nm</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Williamson&ndash;Hall Size ($D_{\text{WH}}$)</strong></td>
+                            <td><code>11.21 nm</code></td>
+                            <td><code>10.56 nm</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lattice Microstrain ($\varepsilon$)</strong></td>
+                            <td><code>0.00033</code> (0.033%)</td>
+                            <td><code>0.00094</code> (0.094%, $\sim 2.85\times$ higher)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="split-section">
+                <div class="split-text">
+                    <p>
+                        Shorter calcination (<code>2 .txt</code>) leaves smaller coherent crystallite domains, slight unit-cell expansion (a consistent lower-$2\theta$ shift across reflections), $\sim 20\%$ lower peak intensity, and nearly <strong>threefold higher internal microstrain</strong> ($\varepsilon = 0.00094$ vs. $0.00033$). Longer calcination supplies thermal energy that promotes grain growth and relaxes lattice defects.
+                    </p>
+                    <p>
+                        All 22 fitted peak records (11 per dataset) were exported to <code>classical_features.txt</code> to bridge directly into the standalone Machine Learning stage.
+                    </p>
+                </div>
+                <figure class="plot-figure" style="margin: 0;">
+                    <img src="../assets/xrd-sno2/04_williamson_hall_size_strain.png" alt="Williamson-Hall Size and Microstrain Regression" class="plot-img">
+                    <figcaption class="plot-caption">Williamson&ndash;Hall linear regressions ($\beta\cos\theta$ vs. $4\sin\theta$) separating strain-corrected size (intercept) from lattice microstrain (slope).</figcaption>
+                </figure>
+            </div>
+
+            <h2>2. Machine Learning Analysis (<code>ML_XRD.ipynb</code>)</h2>
+            <p>
+                To complement classical indexing without relying on a single classifier, I engineered <strong>14 wavelength-invariant physical features</strong> ($d$-spacings, normalized $d$-ratios, $\sin^2\theta$ ratios, relative intensities, FWHM, crystallite size $D$, and lattice expansion $\Delta d = d_{\text{obs}} - d_{\text{ref}}$) and built a <strong>Weighted Soft-Voting Ensemble</strong> combining <strong>Random Forest</strong>, <strong>XGBoost</strong>, and <strong>CatBoost</strong> across two distinct tasks:
+            </p>
+
+            <h3>Task 1: Six-Phase Crystal Identification</h3>
+            <div class="split-section">
+                <div class="split-text">
+                    <p>
+                        Because only two real experimental scans were available, the phase classifier was trained on <strong>1,200 physics-simulated XRD patterns</strong> (200 randomized strain, broadening, and intensity variants across 6 phases: Rutile SnO<sub>2</sub>, Rutile TiO<sub>2</sub>, Anatase TiO<sub>2</sub>, Wurtzite ZnO, Diamond Cubic Si, and FCC Cu), achieving <code>100.00%</code> 5-fold cross-validation accuracy.
+                    </p>
+                    <p>
+                        Evaluated on the <strong>unseen real experimental scans</strong> (<code>1.txt</code> and <code>2 .txt</code>), every individual model and the weighted ensemble predicted <strong>Rutile SnO<sub>2</sub> with <code>99.90%</code> confidence</strong>.
+                    </p>
+                </div>
+                <figure class="plot-figure" style="margin: 0;">
+                    <img src="../assets/xrd-sno2/06_ml_phase_prediction_ensemble.png" alt="ML Soft-Voting Ensemble Phase Prediction" class="plot-img">
+                    <figcaption class="plot-caption">Weighted Soft-Voting Ensemble probability output predicting Rutile SnO<sub>2</sub> at 99.90% confidence on unseen real scans.</figcaption>
+                </figure>
+            </div>
+
+            <h3>Task 2: Calcination-Time Discrimination &amp; Physical Markers</h3>
+            <div class="split-section">
+                <div class="split-text">
+                    <p>
+                        Using <strong>Leave-One-Peak-Out (LOPO)</strong> cross-validation directly on the 22 real fitted peaks, the models distinguished longer vs. shorter calcination samples of the exact same material, reaching <strong><code>77.3%</code> accuracy (CatBoost)</strong> and <strong><code>72.7%</code> (Weighted Ensemble)</strong>.
+                    </p>
+                    <p>
+                        Feature-importance analysis across all three tree ensembles identified <strong>lattice $d$-spacing expansion $\Delta d$ (<code>29.6%</code>)</strong> and <strong>crystallite size $D$ (<code>26.4%</code>)</strong> as the dominant physical markers&mdash;independently recovering the same size&ndash;strain mechanism established by Williamson&ndash;Hall analysis.
+                    </p>
+                </div>
+                <figure class="plot-figure" style="margin: 0;">
+                    <img src="../assets/xrd-sno2/07_ml_calcination_feature_importance.png" alt="ML Calcination Feature Importance and Peak Separation" class="plot-img">
+                    <figcaption class="plot-caption">Feature-importance ranking across the 22 real peaks (left) and experimental peak separation in FWHM vs. $\Delta d$ space (right).</figcaption>
+                </figure>
+            </div>
+
+            <h2>3. Interactive Web Visualization &mdash; &ldquo;XRD Lab&rdquo;</h2>
+            <p>
+                To turn the mathematical formalism and experimental SnO<sub>2</sub> findings into an intuitive presentation and learning tool, I built <strong>XRD Lab</strong> as a browser-based interactive web application using <strong>HTML5 2D/3D Canvas</strong>, <strong>React</strong>, <strong>TypeScript</strong>, and <strong>Tailwind CSS</strong>, compiled via Vite into a single standalone HTML application with three connected pages:
+            </p>
+            <ul>
+                <li><strong>Page 1 &mdash; Crystallography Fundamentals:</strong> Interactive 3D unit cells for 9 Bravais and compound structures, a Simple Cubic $(hkl)$ Miller-plane slicer with hoverable atom basis coordinates $[uvw]$, Structure Factor rules, and an animated Bragg&rsquo;s law path-difference visual.</li>
+                <li><strong>Page 2 &mdash; Live $\theta\text{--}2\theta$ Diffractometer:</strong> Real-time Bragg&ndash;Brentano goniometer simulation for Si, NaCl, and Cu with Miller $(hkl)$ systematic-absence checking and live 1D diffractogram plotting.</li>
+                <li><strong>Page 3 &mdash; SnO<sub>2</sub> Project Explorer:</strong> Interactive 3D Rutile SnO<sub>2</sub> cell ($\text{Sn}^{4+}$ $2a$ and $\text{O}^{2-}$ $4f$ sites), clickable exploration of all 11 experimental reflections, $P4_2/mnm$ structure-factor equations, comparison table, and full-screen Results Gallery.</li>
+            </ul>
+
+            <div class="visual-cta-box">
+                <div>
+                    <strong style="color: var(--accent-blue); font-size: 1.05rem;">Explore the Live Interactive Web Simulator</strong>
+                    <p style="margin: 4px 0 0; color: var(--text-muted); font-size: 0.92rem;">
+                        Opens the standalone 3-page <em>XRD Lab</em> web application in a new window.
+                    </p>
+                </div>
+                <a href="../assets/xrd-sno2/xrd-lab.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-launch">Open Interactive XRD Lab &#8599;</a>
+            </div>
+
+            <h3>Tech Stack</h3>
+            <div class="tech-tags">
+                <span class="skill-tag">Python 3.12</span>
+                <span class="skill-tag">NumPy &amp; SciPy</span>
+                <span class="skill-tag">Scikit-Learn</span>
+                <span class="skill-tag">Random Forest</span>
+                <span class="skill-tag">XGBoost</span>
+                <span class="skill-tag">CatBoost</span>
+                <span class="skill-tag">Matplotlib</span>
+                <span class="skill-tag">React &amp; TypeScript</span>
+                <span class="skill-tag">Tailwind CSS</span>
+                <span class="skill-tag">HTML5 2D/3D Canvas</span>
+                <span class="skill-tag">LaTeX</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS('particles-js', {
+            "particles": { "number": { "value": 30 }, "color": { "value": "#38bdf8" }, "line_linked": { "color": "#38bdf8" } }
+        });
+    </script>
+    <script src="../script.js"></script>
+</body>
+</html>
